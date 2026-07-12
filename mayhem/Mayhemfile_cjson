@@ -1,0 +1,9 @@
+project: switch-tools
+target: cjson
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cjson/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_cjson

@@ -1,0 +1,9 @@
+project: switch-tools
+target: local-bswap64
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/local-bswap64/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_local_bswap64

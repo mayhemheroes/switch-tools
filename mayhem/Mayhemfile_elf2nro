@@ -1,0 +1,11 @@
+project: switch-tools
+target: elf2nro
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/elf2nro/testsuite
+
+# leak detection is disabled inside the binary itself (mayhem/asan_default_options.c —
+# run-once batch CLI with process-lifetime allocations); ASan/UBSan stay enabled + halting.
+cmds:
+  - cmd: /mayhem/elf2nro @@ /tmp/out.nro
